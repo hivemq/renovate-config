@@ -22,4 +22,15 @@
             datasourceTemplate: 'npm',
         },
     ],
+    packageRules: [
+        {
+            // Merge only after platform-k3s runs this release or a newer one;
+            // its drift test fails while the validator is ahead of prod.
+            matchManagers: ['custom.regex'],
+            matchPackageNames: ['renovate'],
+            groupName: 'Renovate validator',
+            minimumReleaseAge: '7 days',
+            automerge: false,
+        },
+    ],
 }
