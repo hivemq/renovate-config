@@ -1,0 +1,36 @@
+{
+    $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+    extends: [
+        'local>hivemq/renovate-config:default.json5',
+    ],
+    baseBranchPatterns: [
+        'main',
+    ],
+    useBaseBranchConfig: 'merge',
+    branchPrefix: 'renovate/renovate-config/',
+    addLabels: [
+        'engineering-platform-team',
+    ],
+    // Keeps the CI validator on a tested Renovate release, so a new option
+    // can't pass CI here before our self-hosted Renovate understands it.
+    customManagers: [
+        {
+            customType: 'regex',
+            managerFilePatterns: ['/^\\.github/workflows/validate\\.yml$/'],
+            matchStrings: ['npx --yes --package renovate@(?<currentValue>[0-9.]+)'],
+            depNameTemplate: 'renovate',
+            datasourceTemplate: 'npm',
+        },
+    ],
+    packageRules: [
+        {
+            // Merge only after platform-k3s runs this release or a newer one;
+            // its drift test fails while the validator is ahead of prod.
+            matchManagers: ['custom.regex'],
+            matchPackageNames: ['renovate'],
+            groupName: 'Renovate validator',
+            minimumReleaseAge: '7 days',
+            automerge: false,
+        },
+    ],
+}
