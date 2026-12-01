@@ -477,5 +477,17 @@
       ],
       minimumReleaseAge: null,
     },
+    // Must stay after the update-type groups above: later package rules win. Only the self-hosted
+    // Renovate (platform-k3s) defines the custom.swamp datasource, so Mend-hosted repos never match.
+    {
+      description: 'swamp extensions use calendar versions, so the update type says nothing about risk: one reviewed group, never automerged',
+      matchDatasources: [
+        'custom.swamp',
+      ],
+      groupName: 'swamp extensions',
+      groupSlug: 'swamp-extensions',
+      automerge: false,
+      dependencyDashboardApproval: false,
+    },
   ],
 }
