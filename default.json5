@@ -385,6 +385,13 @@
       minimumReleaseAge: '3 days',
     },
     {
+      description: 'skip the pnpm 12.24 / 12.25 versions, they break the frontend install',
+      matchPackageNames: [
+        'pnpm',
+      ],
+      allowedVersions: '!/^12\\.2[45]\\./',
+    },
+    {
       description: 'container images carry a release timestamp on Docker Hub only, so the age of an image from any other registry cannot be determined',
       matchDatasources: [
         'docker',
