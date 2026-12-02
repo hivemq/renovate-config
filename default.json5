@@ -32,6 +32,16 @@
       autoReplaceStringTemplate: 'image = "{{depName}}"\nreference = "{{newValue}}@{{#if newDigest}}{{newDigest}}{{else}}{{currentDigest}}{{/if}}"',
       versioningTemplate: 'docker',
     },
+    {
+      customType: 'regex',
+      datasourceTemplate: 'npm',
+      depNameTemplate: 'pnpm',
+      description: 'pnpm version the Gradle node plugin installs (pnpmVersion in build.gradle.kts)',
+      managerFilePatterns: ['**/build.gradle.kts'],
+      matchStrings: [
+        'pnpmVersion\\s*=\\s*"(?<currentValue>[^"]+)"',
+      ],
+    },
   ],
   hostRules: [
     {
@@ -362,6 +372,16 @@
       matchManagers: [
         'npm',
       ],
+      minimumReleaseAge: '3 days',
+    },
+    {
+      description: 'a new pnpm release can break the frontend install, so pnpm gets its own PR without automerge; the npm rule above does not cover pnpmVersion in build.gradle.kts, so the wait is repeated here',
+      matchPackageNames: [
+        'pnpm',
+      ],
+      groupName: 'pnpm',
+      groupSlug: 'pnpm',
+      automerge: false,
       minimumReleaseAge: '3 days',
     },
     {
