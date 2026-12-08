@@ -368,6 +368,18 @@
       updateNotScheduled: true
     },
     {
+      description: 'the version inputs of actions/setup-go, actions/setup-node and actions/setup-python cannot hold a digest, and the digest lookup fails on the build suffix of the actions/*-versions tags (e.g. 22.23.5-43134205651), which drops every update',
+      matchDepTypes: [
+        'uses-with',
+      ],
+      matchPackageNames: [
+        'actions/go-versions',
+        'actions/node-versions',
+        'actions/python-versions',
+      ],
+      pinDigests: false,
+    },
+    {
       description: 'npm packages can be unpublished within 72 hours of their release',
       matchManagers: [
         'npm',
