@@ -368,16 +368,51 @@
       updateNotScheduled: true
     },
     {
-      description: 'the version inputs of actions/setup-go, actions/setup-node and actions/setup-python cannot hold a digest, and the digest lookup fails on the build suffix of the actions/*-versions tags (e.g. 22.23.5-43134205651), which drops every update',
+      description: 'the node-version input of actions/setup-node cannot hold a digest, and the digest lookup fails on the build suffix of the actions/node-versions tags (e.g. 22.23.5-43134205651), which drops every update',
       matchDepTypes: [
         'uses-with',
       ],
       matchPackageNames: [
-        'actions/go-versions',
         'actions/node-versions',
+      ],
+      pinDigests: false,
+    },
+    {
+      description: 'a new Node major in a workflow needs dashboard approval like every other major, which the GitHub Actions major rule lifts for the actions themselves',
+      matchDepTypes: [
+        'uses-with',
+      ],
+      matchPackageNames: [
+        'actions/node-versions',
+      ],
+      matchUpdateTypes: [
+        'major',
+      ],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'the python-version input of actions/setup-python cannot hold a digest, and the digest lookup fails on the build suffix of the actions/python-versions tags (e.g. 3.14.10-40336797752), which drops every update',
+      matchDepTypes: [
+        'uses-with',
+      ],
+      matchPackageNames: [
         'actions/python-versions',
       ],
       pinDigests: false,
+    },
+    {
+      description: 'a new Python version is a minor update (e.g. 3.12 to 3.15), so minor and major updates in a workflow need dashboard approval like a major of any other dependency',
+      matchDepTypes: [
+        'uses-with',
+      ],
+      matchPackageNames: [
+        'actions/python-versions',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'major',
+      ],
+      dependencyDashboardApproval: true,
     },
     {
       description: 'npm packages can be unpublished within 72 hours of their release',
