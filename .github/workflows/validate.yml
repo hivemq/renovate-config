@@ -37,4 +37,4 @@ jobs:
             echo "  baseBranchPatterns: ['main', 'master-4.28'],"
             tail -n +2 default.json5
           } > "${RUNNER_TEMP}/default.json5"
-          npx --yes --package renovate@44.30.3 renovate-config-validator --strict "${RUNNER_TEMP}/default.json5" default.json .github/renovate.json5
+          npx --yes --package renovate@44.264.1 renovate-config-validator --strict "${RUNNER_TEMP}/default.json5" default.json .github/renovate.json5
