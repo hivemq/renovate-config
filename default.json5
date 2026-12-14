@@ -59,6 +59,12 @@
       hostType: 'npm',
       token: '{{ secrets.GITHUB_TOKEN_HIVEMQ_JENKINS }}',
     },
+    // Maven Central rate-limits per IP and answers bursts with HTTP 429, which aborts the whole run.
+    {
+      matchHost: 'repo.maven.apache.org',
+      maxRequestsPerSecond: 2,
+      concurrentRequestLimit: 2,
+    },
   ],
   major: {
     dependencyDashboardApproval: true,
